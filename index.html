@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Spine Agent Studio 图文手册。查看原图、PSD 和 Spine 建项路径，学习参考视频动画生成、文件互导与开发进度。"
+    />
+    <title>Spine Agent Studio · 工具手册</title>
+    <link rel="stylesheet" href="guide.css" />
+    <script src="diagrams.js" defer></script>
+    <script src="guide.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#top"
+          ><span class="brand-mark" aria-hidden="true">S</span
+          ><span>Spine Agent Studio</span></a
+        >
+        <nav aria-label="手册目录">
+          <a href="#start">快速开始</a><a href="#workflow">制作流程</a
+          ><a href="#animation">动画生成</a><a href="#exchange">文件互导</a
+          ><a href="#development">开发进度</a><a href="#reference">资料索引</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="title">
+        <div class="shell hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">SPINE AGENT STUDIO · 工具手册</p>
+            <h1 id="title">从角色原画<br />到 Spine 动画</h1>
+            <p class="hero-lead">
+              从原图或分层 PSD 制作角色，也可导入已有 Spine
+              骨架继续工作。完成绑定后，用文字或参考视频生成动作，在工作台逐帧检查，再按需导出到
+              Spine。
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#workflow">查看制作流程</a
+              ><a class="button secondary" href="#development">查看开发进度</a>
+            </div>
+            <dl class="hero-meta">
+              <div>
+                <dt>工作台</dt>
+                <dd>七个制作阶段</dd>
+              </div>
+              <div>
+                <dt>互导目标</dt>
+                <dd>Spine 4.3.23</dd>
+              </div>
+              <div>
+                <dt>开发快照</dt>
+                <dd><time datetime="2026-12-02">2026.12.02</time></dd>
+              </div>
+            </dl>
+          </div>
+          <figure class="showcase">
+            <div class="showcase-top">
+              <span>示意角色</span><span>交互示意</span>
+            </div>
+            <div class="showcase-image">
+              <div class="image-cross cross-left" aria-hidden="true"></div>
+              <div class="image-cross cross-right" aria-hidden="true"></div>
+              <canvas
+                id="sample-image"
+                class="diagram"
+                data-figure="setup"
+                width="720"
+                height="640"
+                role="img"
+                aria-label="组装示意"
+                >组装示意</canvas
+              >
+              <span class="image-label" id="sample-label">SETUP</span>
+            </div>
+            <div
+              class="sample-controls"
+              role="group"
+              aria-label="切换角色样例视图"
+              hidden
+            >
+              <button type="button" aria-pressed="true" data-sample="setup">
+                组装</button
+              ><button
+                type="button"
+                aria-pressed="false"
+                data-sample="partition"
+              >
+                分区</button
+              ><button type="button" aria-pressed="false" data-sample="mesh">
+                网格</button
+              ><button type="button" aria-pressed="false" data-sample="rig">
+                骨骼</button
+              ><button type="button" aria-pressed="false" data-sample="idle">
+                Idle
+              </button>
+            </div>
+            <figcaption id="sample-caption" aria-live="polite">
+              同一示意角色的组装、分区、网格、骨骼与动画。
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="shell section" id="start" aria-labelledby="start-title">
+        <div class="section-head">
+          <h2 id="start-title">打开工作台</h2>
+          <p>
+            取得工作台源码后，在
+            <code>spine-agent-studio</code> 目录操作。首次安装需要 Node.js
+            22.12+ 和 Python 3.11–3.14。
+          </p>
+        </div>
+        <div class="start-grid">
+          <article class="panel launch">
+            <div class="card-head">
+              <h3>首次启动</h3>
+              <button
+                class="copy"
+                type="button"
+                data-copy="start-commands"
+                hidden
+              >
+                复制命令
+              </button>
+            </div>
+            <pre id="start-commands"><code>npm ci
+npm run setup
+npm run dev</code></pre>
+            <p>
+              浏览器打开
+              <code>127.0.0.1:5173</code>。Windows 后续可在项目目录双击
+              <code>启动工作台.cmd</code>，更新代码后可双击
+              <code>重启工作台.cmd</code>。
+            </p>
+            <p class="copy-status" id="copy-status" role="status"></p>
+          </article>
+          <article class="panel project-entry">
+            <h3>按手头素材进入</h3>
+            <dl class="route-list">
+              <div>
+                <dt>角色原图</dt>
+                <dd>
+                  上传图片并点击「从原图创建拆图项目」，进入「部件分区」。
+                </dd>
+              </div>
+              <div>
+                <dt>分层 PSD</dt>
+                <dd>从 PSD 创建项目，直接进入「重绘与补齐」的组装审查。</dd>
+              </div>
+              <div>
+                <dt>Spine 导出 ZIP</dt>
+                <dd>
+                  选择「从 Spine
+                  创建项目」，载入绑定与已有动画，直接进入「动画生成」。<a
+                    href="#spine-project"
+                    >查看打包方法</a
+                  >。
+                </dd>
+              </div>
+              <div>
+                <dt>已有工作台工程</dt>
+                <dd>
+                  选择含
+                  <code>studio.project.json</code>
+                  的工程目录。迁移时复制整个目录。
+                </dd>
+              </div>
+            </dl>
+            <p class="small muted">
+              在首页或工作台顶部打开「模型配置」。添加语言模型与图像模型后，可先点「测试模型」再保存。语言模型测试验证带图的
+              Responses 函数调用，图像模型测试验证是否返回透明
+              PNG。每次测试会请求服务商一次，可能计费。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="workflow-section"
+        id="workflow"
+        aria-labelledby="workflow-title"
+      >
+        <div class="shell section">
+          <div class="section-head">
+            <h2 id="workflow-title">七个阶段，一份工程</h2>
+            <p>
+              选择素材入口，查看阶段路径。点任一阶段可跳到操作方法、交付物和人工检查项。
+            </p>
+          </div>
+          <div class="flow-box">
+            <div class="route-bar">
+              <div
+                class="split-buttons"
+                role="group"
+                aria-label="演示素材入口"
+                hidden
+              >
+                <button type="button" data-route="image" aria-pressed="true">
+                  从原图开始</button
+                ><button type="button" data-route="psd" aria-pressed="false">
+                  从 PSD 开始</button
+                ><button type="button" data-route="spine" aria-pressed="false">
+                  从 Spine 开始
+                </button>
+              </div>
+              <p id="route-note" aria-live="polite">
+                原图从「部件分区」开始，PSD 从「重绘与补齐」开始，Spine ZIP
+                从「动画生成」开始。
+              </p>
+            </div>
+            <ol class="stage-rail" aria-label="七阶段流程">
+              <li>
+                <a href="#stage-reference"
+                  ><span class="step">01</span><strong>参考与资源</strong
+                  ><small>检查源素材</small></a
+                >
+              </li>
+              <li id="partition-node">
+                <a href="#stage-partition"
+                  ><span class="step">02</span><strong>部件分区</strong
+                  ><small id="partition-label">确认像素归属</small></a
+                >
+              </li>
+              <li class="gate-node">
+                <a href="#stage-redraw"
+                  ><span class="step">03</span><strong>重绘与补齐</strong
+                  ><small>组装确认 Setup</small></a
+                >
+              </li>
+              <li>
+                <a href="#stage-mesh"
+                  ><span class="step">04</span><strong>网格</strong
+                  ><small>轮廓与拓扑</small></a
+                >
+              </li>
+              <li>
+                <a href="#stage-rig"
+                  ><span class="step">05</span><strong>骨骼</strong
+                  ><small>关节与层级</small></a
+                >
+              </li>
+              <li>
+                <a href="#stage-skin"
+                  ><span class="step">06</span><strong>蒙皮</strong
+                  ><small>绑定与试摆</small></a
+                >
+              </li>
+              <li>
+                <a href="#stage-animation"
+                  ><span class="step">07</span><strong>动画生成</strong
+                  ><small>生成、预览与导出</small></a
+                >
+              </li>
+            </ol>
+            <div class="flow-note">
+              <strong>Setup 是组装基准</strong
+              ><span
+                >组装确认后即可制作网格和骨骼。当前
+                Setup、齐备的网格和已保存骨架共同驱动蒙皮。</span
+              >
+            </div>
+          </div>
+
+          <figure class="workbench-map">
+            <figcaption>
+              <h3>工作台布局</h3>
+              <span>位置示意 · 以重绘阶段为例</span>
+            </figcaption>
+            <div class="wb-toolbar">
+              <span>阶段导航</span
+              ><span>功能按钮 · PSD 互导 / Alpha 检查 / 确认 Setup</span>
+            </div>
+            <div class="wb-grid">
+              <div class="wb-cell">
+                <b>任务与反馈</b><small>查看状态 / 跳到候选</small
+                ><span class="wb-item">完成 · 待审查</span
+                ><span class="wb-item">等待领取</span>
+              </div>
+              <div class="wb-cell">
+                <b>部件与层级</b><small>选择 / 显隐 / 重排</small
+                ><span class="wb-item"><i></i> 耳朵</span
+                ><span class="wb-item"><i></i> 近侧袖子</span
+                ><span class="wb-item"><i></i> 衣摆</span>
+              </div>
+              <div class="wb-cell wb-canvas">
+                <b>角色画布</b
+                ><canvas
+                  class="diagram"
+                  data-figure="setup"
+                  width="720"
+                  height="640"
+                  role="img"
+                  aria-label="画布中的组装示意"
+                  >画布中的组装示意</canvas
+                ><small>选择 · 变换 · 原图叠加</small>
+              </div>
+              <div class="wb-cell">
+                <b>属性与操作</b><small>选择版本及执行通道</small
+                ><span class="wb-item">整件重绘</span
+                ><span class="wb-item">局部精细拆分</span
+                ><span class="wb-item">通过 / 退回</span>
+              </div>
+            </div>
+            <div class="wb-bottom">
+              <span><kbd>F</kbd> 适应画面</span><span>滚轮缩放</span
+              ><span>中键平移</span
+              ><span><kbd>Ctrl</kbd> + <kbd>Z</kbd> 撤销</span>
+            </div>
+          </figure>
+
+          <div class="stage-intro">
+            <h3>逐阶段操作</h3>
+            <p>展开查看输入、操作与验收条件。</p>
+          </div>
+          <div class="stage-details">
+            <details id="stage-reference">
+              <summary>
+                <span class="step">01</span><strong>参考与资源</strong
+                ><span class="summary-note">确认角色参考与工程来源</span>
+              </summary>
+              <div class="detail-body">
+                <div>
+                  <p>
+                    <b>输入</b> 原图、PSD 图层，或 Spine ZIP。PSD 项目可补充
+                    PNG、JPG 或 WebP 参考图。Spine 项目以导入的 Setup
+                    姿势作参考。
+                  </p>
+                  <p>
+                    <b>操作</b> 核对角色视角、姿势、比例及遮挡。为 PSD
+                    添加独立参考图时，后续组装可使用原图叠加对照。
+                  </p>
+                  <p><b>交付</b> 可重开的工程目录与可用的对齐参考。</p>
+                </div>
+                <figure>
+                  <canvas
+                    class="diagram"
+                    data-figure="reference"
+                    width="720"
+                    height="640"
+                    role="img"
+                    aria-label="源素材示意"
+                    >源素材示意</canvas
+                  >
+                  <figcaption>源素材示意</figcaption>
+                </figure>
+              </div>
+            </details>
+            <details id="stage-partition">
+              <summary>
+                <span class="step">02</span><strong>部件分区</strong
+                ><span class="summary-note">调整标色并确认边界</span>
+              </summary>
+              <div class="detail-body">
+                <div>
+                  <p><b>输入</b> 原图工程。PSD 和 Spine 建项会跳过分区。</p>
+                  <p>
+                    <b>操作</b> 选择本地算法、独立 API、API Agent 或
+                    Codex。用画笔补画或标为背景，<kbd>Shift</kbd>
+                    多选后可合并部件。新部件可先留空名称，提交重绘时按选区识别。
+                  </p>
+                  <p>
+                    <b>验收</b>
+                    检查轮廓遗漏、前后肢归属和细小部件，点击「确认分区」。后续重绘以该版分区为输入。
+                  </p>
+                </div>
+                <figure>
+                  <canvas
+                    class="diagram"
+                    data-figure="partition"
+                    width="720"
+                    height="640"
+                    role="img"
+                    aria-label="语义分区示意"
+                    >语义分区示意</canvas
+                  >
+                  <figcaption>彩色分区标记可见像素归属</figcaption>
+                </figure>
+              </div>
+            </details>
+            <details id="stage-redraw" open>
+              <summary>
+                <span class="step">03</span><strong>重绘与补齐</strong
+                ><span class="summary-note">对齐、审查并确认 Setup</span>
+              </summary>
+              <div class="detail-body">
+                <div>
+                  <p><b>输入</b> 已确认的原图分区，或 PSD 的现有图层。</p>
+                  <p>
+                    <b>操作</b>
+                    提交整件或局部重绘。用「规划延伸补齐」补足接缝，或「新增隐藏部件」生成独立图层。组装时固定所用版本、位置、比例、角度、显隐与层序。
+                  </p>
+                  <p>
+                    <b>验收</b>
+                    对照原画检查比例、Alpha、关节搭接与意外露底。通过当前使用的候选，再点击「确认当前组装为
+                    Setup」。
+                  </p>
+                  <p>
+                    <b>重绘前名称检查</b>
+                    整件或批量重绘会核对分区名称与实际像素。检查列表可查看改名前后及疑似重复项。接缝补画沿用相邻图层的纹理、边缘和光向，验收时仍需看原图叠加。
+                  </p>
+                  <p class="small muted">
+                    PSD
+                    回导创建的新图层版本需复核。组装基准变化后，按界面提示复核后续网格、骨架和权重。
+                  </p>
+                </div>
+                <figure>
+                  <canvas
+                    class="diagram"
+                    data-figure="compare"
+                    width="720"
+                    height="640"
+                    role="img"
+                    aria-label="独立部件与组装对照"
+                    >独立部件与组装对照</canvas
+                  >
+                  <figcaption>独立部件与组装姿势示意</figcaption>
+                </figure>
+              </div>
+              <div class="stage-notes">
+                <article>
+                  <h4>拆件时保留原图像素尺寸</h4>
+                  <p>
+                    重绘执行通道选择「API ·
+                    保持原图尺寸」。普通拆件以原图裁切宽高保存，局部修复沿用源图层尺寸，补齐使用规划画布。若模型输出比例不同，等比适配并留透明边。
+                  </p>
+                </article>
+                <article>
+                  <h4>组装后统一交付尺寸</h4>
+                  <p>
+                    在组装审查中点「调整图片大小」，选择参考原图大小或自定义整体高度，再点「应用到当前组装」。隐藏图层同步缩放，原尺寸
+                    PNG 可在版本列表找回。复核后确认 Setup，后续阶段使用新尺寸。
+                  </p>
+                </article>
+              </div>
+            </details>
+            <details id="stage-mesh">
+              <summary>
+                <span class="step">04</span><strong>网格</strong
+                ><span class="summary-note">建立各图元的可变形表面</span>
+              </summary>
+              <div class="detail-body">
+                <div>
+                  <p><b>输入</b> 已确认 Setup 中的固定图元。</p>
+                  <p>
+                    <b>操作</b> 生成整套 AI 网格候选或手工编辑轮廓、内部点及
+                    UV。保拓扑移动用于调整顶点，显式 CDT
+                    优化用于重新计算约束三角剖分。
+                  </p>
+                  <p>
+                    <b>验收</b>
+                    检查轮廓覆盖、三角形和关节变形带。保存各图元网格，隐藏图元也要覆盖。批次只有部分图元失败时，可用「重试」补跑这些图元。
+                  </p>
+                </div>
+                <figure>
+                  <canvas
+                    class="diagram"
+                    data-figure="mesh"
+                    width="720"
+                    height="640"
+                    role="img"
+                    aria-label="图元网格示意"
+                    >图元网格示意</canvas
+                  >
+                  <figcaption>轮廓与三角拓扑示意</figcaption>
+                </figure>
+              </div>
+            </details>
+            <details id="stage-rig">
+              <summary>
+                <span class="step">05</span><strong>骨骼</strong
+                ><span class="summary-note">建立关节和父子层级</span>
+              </summary>
+              <div class="detail-body">
+                <div>
+                  <p><b>输入</b> 当前 Setup。</p>
+                  <p>
+                    <b>操作</b> 生成 AI
+                    骨架候选或手工搭建。校正髋、膝、踝及肩、肘、腕位置，给兔耳和衣摆安排所需支链。
+                  </p>
+                  <p>
+                    <b>验收</b>
+                    检查父子关系、关节位置和默认姿势，人工通过或保存骨架。
+                  </p>
+                  <p>
+                    <b>IK 试摆</b> 在「配置
+                    IK」中为父子骨骼添加双骨链并保存骨架。点「预览
+                    IK」后拖动绿色目标测试弯向和可达范围，网格就绪后可「保存为测试
+                    Pose」，供蒙皮阶段复查。
+                  </p>
+                </div>
+                <figure>
+                  <canvas
+                    class="diagram"
+                    data-figure="rig"
+                    width="720"
+                    height="640"
+                    role="img"
+                    aria-label="骨骼与关节示意"
+                    >骨骼与关节示意</canvas
+                  >
+                  <figcaption>骨架层级示意</figcaption>
+                </figure>
+              </div>
+            </details>
+            <details id="stage-skin">
+              <summary>
+                <span class="step">06</span><strong>蒙皮</strong
+                ><span class="summary-note">为顶点分配权重并试摆</span>
+              </summary>
+              <div class="detail-body">
+                <div>
+                  <p>
+                    <b>输入</b> 当前 Setup、全部固定图元的网格及已保存的骨架。
+                  </p>
+                  <p>
+                    <b>操作</b>
+                    生成整套候选，或选择顶点修改、传递权重。每顶点保留 1–4
+                    根骨骼影响，权重之和为 1。可切到骨骼阶段保存的测试 Pose
+                    实际检查变形。
+                  </p>
+                  <p>
+                    <b>五轮检查</b> 新 AI 批次用三套极限 Pose
+                    检查纹理与权重图，复查翻面、过度拉伸、压缩和接缝，并按发现的问题修订顶点权重。通过「AI
+                    极限 Pose」逐套查看，最终报告保留仍待复核的问题。
+                  </p>
+                  <p>
+                    <b>验收</b> 人工试摆后通过并应用整套候选，或保存手工权重。
+                  </p>
+                </div>
+                <figure>
+                  <canvas
+                    class="diagram"
+                    data-figure="pose"
+                    width="720"
+                    height="640"
+                    role="img"
+                    aria-label="弯臂试摆示意"
+                    >弯臂试摆示意</canvas
+                  >
+                  <figcaption>弯臂试摆示意</figcaption>
+                </figure>
+              </div>
+            </details>
+            <details id="stage-animation">
+              <summary>
+                <span class="step">07</span><strong>动画生成</strong
+                ><span class="summary-note">生成动作、逐帧比较、选择导出</span>
+              </summary>
+              <div class="detail-body">
+                <div>
+                  <p>
+                    <b>输入</b> 已确认的
+                    Setup、骨架及蒙皮，再提供文字描述或参考视频。工程已有的
+                    Spine 动画可直接播放。
+                  </p>
+                  <p>
+                    <b>操作</b> 选择 Codex 或
+                    ApiAgent。生成的动画以新名称加入列表，可用 30 fps
+                    时间轴播放、逐帧定位和核对骨架，再勾选要导出的动画。
+                  </p>
+                  <p>
+                    <b>验收</b>
+                    检查动作节奏、循环接点及蒙皮变形。需要手工调整关键帧时，在
+                    Spine 中编辑后回导。
+                  </p>
+                  <a href="#animation">查看文字与视频两种生成路径</a>
+                </div>
+                <figure>
+                  <canvas
+                    class="diagram"
+                    data-figure="pose"
+                    width="720"
+                    height="640"
+                    role="img"
+                    aria-label="骨骼动画姿势示意"
+                    >骨骼动画姿势示意</canvas
+                  >
+                  <figcaption>动作姿势示意</figcaption>
+                </figure>
+              </div>
+            </details>
+          </div>
+          <article class="agent-flow">
+            <div>
+              <h3>人工与 AI 如何交接</h3>
+              <p>
+                提交时冻结素材、参数和制作基准。分区、重绘、网格、骨架和蒙皮由人工确认或应用候选。新生成的动画经校验后加入列表，可直接预览。
+              </p>
+            </div>
+            <div class="agent-paths">
+              <div><b>独立 API</b><span>服务端直接调用已配置模型</span></div>
+              <div>
+                <b>API Agent</b
+                ><span>服务端按项目 Skill 执行，检查工具结果并提交候选</span>
+              </div>
+              <div>
+                <b>Codex</b
+                ><span>在工作台排队，把指令复制到 Codex 领取并回写</span>
+              </div>
+            </div>
+            <div class="agent-result">
+              <b>候选</b><span aria-hidden="true">→</span><b>人工审查</b
+              ><span aria-hidden="true">→</span><b>应用或退回</b>
+            </div>
+            <p class="task-retry">
+              失败后可从「任务与反馈」重试单项，或点「重试所有失败任务」检查当前工程的各阶段。重试沿用原输入与执行通道，失败记录保留。API
+              自动执行，Codex 重新排队，窗口会显示提交、等待领取和跳过的数量。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="shell section"
+        id="animation"
+        aria-labelledby="animation-title"
+      >
+        <div class="section-head">
+          <h2 id="animation-title">生成新动作并检查成片</h2>
+          <p>
+            先确认 Setup、骨架和蒙皮，再填写动画名称。Codex 则将排队指令复制到
+            Codex 领取，ApiAgent 使用「模型配置」中的视觉语言模型在工作台执行。
+          </p>
+        </div>
+        <div class="animation-grid">
+          <article class="panel">
+            <h3>文字描述</h3>
+            <ol class="path">
+              <li>
+                <b>描述动作</b
+                ><span
+                  >写明起始姿势、动作节奏、需要保持稳定的部位，以及是否循环。填写
+                  0.2–60 秒的目标时长。</span
+                >
+              </li>
+              <li>
+                <b>提交生成</b
+                ><span
+                  >骨骼轨道可包含旋转、位移与缩放。新动作通过校验后，以新名称加入左侧列表。</span
+                >
+              </li>
+              <li>
+                <b>确认效果</b
+                ><span
+                  >打开「显示骨架」，用 30 fps
+                  时间轴播放、拖动和逐帧检查。勾选要交给 Spine
+                  的动作再导出。</span
+                >
+              </li>
+            </ol>
+          </article>
+          <article class="panel">
+            <h3>参考视频</h3>
+            <ol class="path">
+              <li>
+                <b>选片段</b
+                ><span
+                  >上传 MP4 或
+                  WebM，用起止滑杆截取，再点「应用片段」。动画时长取所选的
+                  0.2–60 秒。</span
+                >
+              </li>
+              <li>
+                <b>抽样与生成</b
+                ><span
+                  >默认每 0.1 秒取一帧，长片段最多 60 帧。基于 Setup
+                  骨架将标记映射为旋转关键帧。</span
+                >
+              </li>
+              <li>
+                <b>五轮效果验证</b
+                ><span
+                  >比较参考样本和 Spine
+                  渲染。前四轮可修订骨骼标记，第五轮复核，报告标记仍需检查的样本和关节。</span
+                >
+              </li>
+            </ol>
+            <p class="format-box">
+              原视频上限 64 MB、10 分钟，最长边 4096 像素。后端通过 PATH 调用
+              <code>ffmpeg</code> 和 <code>ffprobe</code>。使用 ApiAgent
+              时，角色图和抽样帧会发送给所选模型。
+            </p>
+          </article>
+        </div>
+        <div class="panel animation-review">
+          <figure class="frame-preview">
+            <div class="frame-sequence">
+              <div>
+                <canvas
+                  class="diagram"
+                  data-figure="frame-a"
+                  width="220"
+                  height="240"
+                  role="img"
+                  aria-label="采样帧 1 姿势示意"
+                  >采样帧 1</canvas
+                ><span>0.0 s</span>
+              </div>
+              <div>
+                <canvas
+                  class="diagram"
+                  data-figure="frame-b"
+                  width="220"
+                  height="240"
+                  role="img"
+                  aria-label="采样帧 2 姿势示意"
+                  >采样帧 2</canvas
+                ><span>0.1 s</span>
+              </div>
+              <div>
+                <canvas
+                  class="diagram"
+                  data-figure="frame-c"
+                  width="220"
+                  height="240"
+                  role="img"
+                  aria-label="采样帧 3 姿势示意"
+                  >采样帧 3</canvas
+                ><span>0.2 s</span>
+              </div>
+            </div>
+            <figcaption>连续三个抽样点的姿势示意。</figcaption>
+          </figure>
+          <div>
+            <h3>参考骨架与角色联动复核</h3>
+            <p>
+              参考视频与角色预览按相同进度联动，分别开关「骨骼标记」和「显示骨架」。发现个别帧的关节位置偏差时，点「编辑参考骨架」，拖动青色关节与黄色末端标记。切换样本逐帧检查，最后点「保存并更新动作」。
+            </p>
+            <p>
+              视频生成的预览和导出使用旋转轨道。快速动作、遮挡和转身优先查看报告中的疑点。需要手工编辑
+              Spine 关键帧时，导出后在 Spine 继续制作。
+            </p>
+            <a href="https://ffmpeg.org/documentation.html"
+              >查看 FFmpeg 工具文档</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="shell section"
+        id="exchange"
+        aria-labelledby="exchange-title"
+      >
+        <div class="section-head">
+          <h2 id="exchange-title">Photoshop 和 Spine 文件互导</h2>
+          <p>
+            可从 Spine
+            数据创建工作台工程，也可从已有工程导出，完成外部编辑后回到同一工程。回导时先看差异，再应用。
+          </p>
+        </div>
+        <article class="panel spine-entry" id="spine-project">
+          <div>
+            <h3>从 Spine ZIP 创建项目</h3>
+            <p>
+              在 Spine 4.3 导出比例 1 的 JSON，勾选 Nonessential。ZIP
+              中放一个骨架 JSON 与散图 PNG，或放 JSON、对应的 Atlas
+              和全部图集页。保留图片的相对路径。
+            </p>
+          </div>
+          <div>
+            <p>
+              首页选择「从 Spine
+              创建项目」，填名称并可选空目录。校验通过后，Setup、网格、骨骼、权重和动画一起载入。图集会按
+              Atlas 复原裁剪与旋转，原始 ZIP 随工程保留。
+            </p>
+            <p class="small muted">
+              ZIP 和解压总量各上限 256 MB，JSON 上限 16 MB。原生
+              <code>.spine</code> 需先在编辑器中导出 JSON。
+            </p>
+            <a href="https://esotericsoftware.com/spine-atlas-format"
+              >查看 Spine 图集格式</a
+            >
+          </div>
+        </article>
+        <div class="exchange-grid">
+          <article class="panel exchange-card">
+            <div class="file-type psd">PSD</div>
+            <h3>Photoshop 修图</h3>
+            <p class="muted">入口在「重绘与补齐」的组装审查。</p>
+            <ol class="path">
+              <li>
+                <b>导出 PSD</b><span>固定图层版本、组装位置及层序。</span>
+              </li>
+              <li>
+                <b>编辑普通像素图层</b
+                ><span
+                  >可绘制、复制、增删、改名或重排。保留画布尺寸、项目往返信息和原层标识。</span
+                >
+              </li>
+              <li>
+                <b>导入修改后的 PSD</b
+                ><span
+                  >确认结构差异并检查 Alpha、摆位。变更后重新确认 Setup。</span
+                >
+              </li>
+            </ol>
+            <p class="format-box">
+              标准 PSD，RGB 8 位、正常混合、普通像素层。新建项目最多 40
+              层，已有工程回导最多 120 层。
+            </p>
+          </article>
+          <article class="panel exchange-card">
+            <div class="file-type spine">JSON</div>
+            <h3>Spine 调绑定与做动画</h3>
+            <p class="muted">入口在网格、骨骼、蒙皮和动画生成顶部。</p>
+            <ol class="path">
+              <li>
+                <b>导出 Spine 导入包</b
+                ><span
+                  >保存草稿并确认 Setup。可在动画列表勾选随包导出的动画。解压
+                  ZIP，Spine 以比例 1 导入 <code>skeleton.json</code>。</span
+                >
+              </li>
+              <li>
+                <b>在 Spine 保存和编辑</b
+                ><span
+                  >缺图时指定 <code>images/</code>。另存
+                  <code>.spine</code>，制作后导出 JSON。勾选
+                  Nonessential，保持比例 1，关闭清理和优化。</span
+                >
+              </li>
+              <li>
+                <b>导入Spine文件</b
+                ><span
+                  >选对应批次，上传 JSON。改图时补充 PNG 或上传
+                  ZIP。复核部件、骨骼、网格顶点等差异再应用。</span
+                >
+              </li>
+            </ol>
+            <p class="format-box">
+              支持单 default 皮肤、独立 mesh/region、每顶点 1–4
+              个权重。多皮肤、外部 IK
+              等约束和复杂附件超出当前互导范围。按所选动画导出后，回导保留其余动画；若变更使其依赖的骨架、变形数据或插槽层序失效，回导会提示冲突。
+            </p>
+            <a href="https://esotericsoftware.com/spine-import"
+              >查看 Spine 官方导入说明</a
+            >
+          </article>
+        </div>
+        <aside class="repair-card" aria-labelledby="repair-title">
+          <div>
+            <p class="eyebrow">独立工具</p>
+            <h3 id="repair-title">Spine 导入修复</h3>
+            <p>
+              已有 Spine 4.3 运行时 JSON 与合并图集时，可用根目录的
+              <code>Spine导入修复工具.cmd</code>
+              还原散图和编辑器导入数据。适合处理运行时资源缺少网格边线或导入后显示
+              MISSING 的情况。
+            </p>
+          </div>
+          <div>
+            <ol class="repair-steps">
+              <li>选择 JSON 或资源目录</li>
+              <li>检查同名 atlas 与其引用 PNG</li>
+              <li>生成 <code>&lt;名称&gt;_editor_4.3.23</code></li>
+              <li>在 Spine 导入 JSON 并另存</li>
+            </ol>
+            <p class="small muted">
+              查看生成目录的校验报告，再在目标 Spine 版本确认图片、网格与动画。
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <section
+        class="dev-section"
+        id="development"
+        aria-labelledby="development-title"
+      >
+        <div class="shell section">
+          <div class="section-head">
+            <h2 id="development-title">开发进度与验证边界</h2>
+            <p>功能与测试状态依据 2026 年 12 月 2 日的开发快照。</p>
+          </div>
+          <div class="status-grid">
+            <article class="status-card">
+              <span class="status available">已实现</span>
+              <h3>角色制作主流程</h3>
+              <ul>
+                <li>原图、PSD 和 Spine ZIP 建项，共用七阶段</li>
+                <li>
+                  API Agent、重绘前名称检查、原尺寸重绘、组装尺寸调整和失败重试
+                </li>
+                <li>骨骼双骨 IK 试摆和蒙皮三套极限 Pose 的五轮检查</li>
+                <li>文字与视频生成动画、参考骨架编辑、联动预览和选择性导出</li>
+              </ul>
+            </article>
+            <article class="status-card">
+              <span class="status verified">已有样例验证</span>
+              <h3>外部编辑器兼容</h3>
+              <ul>
+                <li>
+                  Photoshop CC 2019（20.0.5）打开 21 层、4800×7200 的
+                  PSD，并验证另存后回导
+                </li>
+                <li>
+                  普通加权样例在 Spine 4.3.23 完成导入，完整原生往返仍需验收
+                </li>
+                <li>可在 Spine 中保存为原生 <code>.spine</code> 工程</li>
+              </ul>
+            </article>
+            <article class="status-card">
+              <span class="status planned">待开发或扩大验收</span>
+              <h3>更复杂的数据与规模</h3>
+              <ul>
+                <li>完整原生编辑器验收与 <code>.spine</code> 自动构建</li>
+                <li>多皮肤、复杂附件及 IK／变换／物理约束互导</li>
+                <li>
+                  工作台手工关键帧编辑、高密度视频跟踪和权重笔刷／平滑／锁定
+                </li>
+                <li>分级纹理预览、历史按需加载、大项目性能预算及发布打包</li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="verification-note">
+            <strong>12 月 2 日自动验证</strong> 前端类型检查和构建通过。Python
+            测试 207 项通过，1 项 Photoshop 原生集成用例按默认配置跳过。36
+            项几何测试和模拟模型端到端回归通过，涵盖独立 Spine
+            建项、动画预览及工程重开。
+          </p>
+
+          <div class="development-grid">
+            <article class="panel dev-card">
+              <h3>工程数据如何落地</h3>
+              <ol class="architecture">
+                <li>
+                  <b>React + TypeScript</b
+                  ><span>统一工作台接收人工操作，呈现正式数据和候选。</span>
+                </li>
+                <li>
+                  <b>FastAPI 修订命令</b
+                  ><span
+                    >人工与 Agent 走同一命令入口。校验命令
+                    ID、基准修订及权限，避免冲突覆盖。</span
+                  >
+                </li>
+                <li>
+                  <b>SQLite + 工程资源</b
+                  ><span
+                    >事务写入文档、事件及回执，图片按内容保存。Setup、网格、骨架和权重以签名关联。</span
+                  >
+                </li>
+                <li>
+                  <b>WebGL 动画预览</b
+                  ><span
+                    >读取当前正式数据和纹理，使用 Spine 4.3 runtime 播放。</span
+                  >
+                </li>
+              </ol>
+              <p class="small muted">
+                工程清单、<code>.spine-studio/project.sqlite</code>、图片及互导记录随工程移动。模型配置与密钥保存在本机应用数据目录。
+              </p>
+            </article>
+            <article class="panel dev-card">
+              <h3>从改动到回归</h3>
+              <ol class="architecture">
+                <li>
+                  <b>在相应领域修改</b
+                  ><span
+                    ><code>apps/web</code> 处理工作台交互，<code>apps/api</code>
+                    负责命令与领域规则，<code>scripts/agents</code>
+                    提供执行入口。</span
+                  >
+                </li>
+                <li>
+                  <b>构建与单测</b
+                  ><span
+                    ><code>npm run check</code> 运行前端构建、Python
+                    测试及几何测试。</span
+                  >
+                </li>
+                <li>
+                  <b>隔离工程走主流程</b
+                  ><span
+                    ><code>npm run test:e2e</code> 走浏览器和模拟模型服务。CI 在
+                    Windows 与 Linux 执行构建和端到端测试。</span
+                  >
+                </li>
+                <li>
+                  <b>服务和编辑器验收</b
+                  ><span
+                    ><code>npm run test:service</code> 覆盖 Windows
+                    启动、重启和关闭。外部兼容用对应编辑器实测并记录范围。</span
+                  >
+                </li>
+              </ol>
+            </article>
+          </div>
+
+          <article class="case-panel">
+            <div class="case-copy">
+              <h3>从独立图层到可试摆的角色</h3>
+              <ol class="case-history">
+                <li>
+                  <b>确认 Setup</b
+                  ><span>固定各图层的位置、尺寸、旋转与层序。</span>
+                </li>
+                <li>
+                  <b>制作网格和骨架</b
+                  ><span>把有效轮廓划为三角形，按关节建立父子层级。</span>
+                </li>
+                <li>
+                  <b>绑定与试摆</b
+                  ><span>让不同骨骼影响网格顶点，逐套姿势检查形变。</span>
+                </li>
+              </ol>
+              <a href="#stage-skin">查看蒙皮验收</a>
+            </div>
+            <figure class="case-image">
+              <canvas
+                class="diagram"
+                data-figure="compare"
+                width="720"
+                height="640"
+                role="img"
+                aria-label="独立部件与组装姿势对照"
+                >组装对照</canvas
+              >
+              <figcaption>左侧为分件，右侧为组装姿势。</figcaption>
+            </figure>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="shell section"
+        id="reference"
+        aria-labelledby="reference-title"
+      >
+        <div class="section-head">
+          <h2 id="reference-title">常见问题与资料索引</h2>
+        </div>
+        <div class="reference-grid">
+          <div class="faq">
+            <details>
+              <summary>工作台里找不到旧工程怎么办？</summary>
+              <p>
+                旧原像素校准、独立编辑器和部分实验工程退出当前入口。可以用旧工程原图或分层
+                PSD 建立当前工程，磁盘内历史资料仍可查阅。
+              </p>
+            </details>
+            <details>
+              <summary>Spine 导入后看到 MISSING 怎么办？</summary>
+              <p>
+                检查导入比例为 1。在 Images 节点选择解压包内的
+                <code>images</code>。保存
+                <code>.spine</code> 后，可将工程图片路径设为
+                <code>./images/</code>，一起移动。
+              </p>
+            </details>
+            <details>
+              <summary>外部修改后回导提示批次过期？</summary>
+              <p>
+                工作台会比对正式数据快照。若导出后已改组装或绑定，应从当前正式版本重新导出，再把外部改动应用到新的导出批次。
+              </p>
+            </details>
+            <details>
+              <summary>
+                为什么网格、骨骼或蒙皮候选生成后，下一阶段仍没有更新？
+              </summary>
+              <p>
+                任务完成后先审查当前用到的候选。重绘需要通过并确认
+                Setup，网格、骨架和蒙皮需要通过或保存。后续阶段读取与基准匹配的正式数据。
+              </p>
+            </details>
+            <details>
+              <summary>为什么视频上传后无法应用片段？</summary>
+              <p>
+                先确认后端能找到 <code>ffmpeg</code> 和
+                <code>ffprobe</code
+                >，再核对文件大小和时长限制。选定起止位置后要点「应用片段」，已应用区间才会用于生成。
+              </p>
+            </details>
+          </div>
+          <div class="source-list">
+            <h3>资料索引</h3>
+            <ul>
+              <li>
+                <a href="#workflow">工作台流程</a
+                ><span>阶段、交付物和审核入口</span>
+              </li>
+              <li>
+                <a href="#animation">动画生成</a
+                ><span>视频采样、复核和选择性导出</span>
+              </li>
+              <li>
+                <a href="https://esotericsoftware.com/spine-import"
+                  >Spine 官方导入说明</a
+                ><span>导入数据、缩放与非必要数据</span>
+              </li>
+              <li>
+                <a href="https://esotericsoftware.com/spine-atlas-format"
+                  >Spine 图集格式</a
+                ><span>图片边界、旋转和裁剪留白</span>
+              </li>
+              <li>
+                <a href="https://ffmpeg.org/documentation.html">FFmpeg 文档</a
+                ><span>FFmpeg 与 ffprobe 工具说明</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="shell footer-inner">
+        <span>Spine Agent Studio · 项目工具手册</span
+        ><a href="#top">返回顶部</a>
+      </div>
+    </footer>
+  </body>
+</html>
