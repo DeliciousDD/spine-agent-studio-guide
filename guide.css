@@ -580,10 +580,6 @@ kbd {
 .stage-rail .step {
   grid-row: 1 / span 2;
 }
-.gate-node a {
-  border-color: #6591da;
-  background: #eaf2ff;
-}
 .stage-rail .is-skipped a {
   background: #f1f3f6;
   border-style: dashed;
@@ -591,8 +587,8 @@ kbd {
 .stage-rail .is-skipped .step {
   color: #526278;
 }
-.stage-rail [aria-current="step"] {
-  border-color: #376bbb;
+.stage-rail a[aria-current="step"] {
+  border: 1px solid #376bbb;
   background: #e1edff;
   box-shadow: inset 0 3px #4a7bd1;
 }
@@ -757,7 +753,7 @@ summary:hover {
   background: #f0f5fd;
   border-radius: 9px;
 }
-.stage-card:target {
+.stage-card.is-current {
   border-color: #6591da;
 }
 .stage-card-header {
