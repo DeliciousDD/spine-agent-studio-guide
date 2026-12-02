@@ -43,18 +43,19 @@ for (const button of routeButtons) {
 }
 showRoute("image");
 
-function openLinkedStage() {
-  const target = document.getElementById(location.hash.slice(1));
-  if (target?.matches(".stage-details details")) target.open = true;
+const siteHeader = document.querySelector(".site-header");
+const stageNav = document.getElementById("stage-nav");
+
+function updateNavigationOffsets() {
+  const root = document.documentElement.style;
+  root.setProperty("--site-header-height", siteHeader.offsetHeight + "px");
+  root.setProperty("--stage-nav-height", stageNav.offsetHeight + "px");
 }
 
-for (const link of stageLinks) {
-  link.addEventListener("click", () => {
-    document.getElementById(link.hash.slice(1)).open = true;
-  });
-}
-window.addEventListener("hashchange", openLinkedStage);
-openLinkedStage();
+const navigationResize = new ResizeObserver(updateNavigationOffsets);
+navigationResize.observe(siteHeader);
+navigationResize.observe(stageNav);
+updateNavigationOffsets();
 
 const copyButton = document.querySelector("[data-copy]");
 const copyStatus = document.getElementById("copy-status");
