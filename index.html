@@ -8,9 +8,8 @@
       content="Spine Agent Studio 图文手册。查看原图、PSD 和 Spine 建项路径，学习参考视频动画生成、文件互导与开发进度。"
     />
     <title>Spine Agent Studio · 工具手册</title>
-    <link rel="stylesheet" href="guide.css?v=3" />
-    <script src="diagrams.js" defer></script>
-    <script src="guide.js?v=3" defer></script>
+    <link rel="stylesheet" href="guide.css?v=4" />
+    <script src="guide.js?v=4" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -57,49 +56,58 @@
               </div>
             </dl>
           </div>
-          <figure class="showcase">
+          <figure class="showcase" id="character-example">
             <div class="showcase-top">
-              <span>示意角色</span><span>交互示意</span>
+              <span>兔帽男 · RabbitHood</span><span>七阶段图例</span>
             </div>
             <div class="showcase-image">
               <div class="image-cross cross-left" aria-hidden="true"></div>
               <div class="image-cross cross-right" aria-hidden="true"></div>
-              <canvas
+              <img
                 id="sample-image"
-                class="diagram"
-                data-figure="setup"
-                width="720"
-                height="640"
-                role="img"
-                aria-label="组装示意"
-                >组装示意</canvas
-              >
-              <span class="image-label" id="sample-label">SETUP</span>
+                src="assets/rabbithood/reference.jpg"
+                width="1200"
+                height="1800"
+                alt="兔帽男角色原始参考图"
+              />
+              <span class="image-label" id="sample-label">参考与资源</span>
             </div>
             <div
               class="sample-controls"
               role="group"
-              aria-label="切换角色样例视图"
+              aria-label="切换兔帽男七阶段图例"
               hidden
             >
-              <button type="button" aria-pressed="true" data-sample="setup">
-                组装</button
+              <button type="button" aria-pressed="true" data-sample="reference">
+                参考与资源</button
               ><button
                 type="button"
                 aria-pressed="false"
                 data-sample="partition"
               >
-                分区</button
+                部件分区</button
+              ><button type="button" aria-pressed="false" data-sample="redraw">
+                重绘与补齐</button
               ><button type="button" aria-pressed="false" data-sample="mesh">
                 网格</button
               ><button type="button" aria-pressed="false" data-sample="rig">
                 骨骼</button
-              ><button type="button" aria-pressed="false" data-sample="idle">
-                Idle
+              ><button type="button" aria-pressed="false" data-sample="skin">
+                蒙皮</button
+              ><button
+                type="button"
+                aria-pressed="false"
+                data-sample="animation"
+                data-animated-src="assets/rabbithood/idle.gif"
+              >
+                动画生成
               </button>
             </div>
-            <figcaption id="sample-caption" aria-live="polite">
-              同一示意角色的组装、分区、网格、骨骼与动画。
+            <figcaption>
+              <p id="sample-caption" aria-live="polite">
+                兔帽男的角色参考原图。
+              </p>
+              <small class="sample-credit">图片来源网络，侵删</small>
             </figcaption>
           </figure>
         </div>
@@ -302,16 +310,14 @@ npm run dev</code></pre>
                   <p><b>交付</b> 可重开的工程目录与可用的对齐参考。</p>
                 </div>
                 <figure>
-                  <canvas
-                    class="diagram"
-                    data-figure="reference"
-                    width="720"
-                    height="640"
-                    role="img"
-                    aria-label="源素材示意"
-                    >源素材示意</canvas
-                  >
-                  <figcaption>源素材示意</figcaption>
+                  <img
+                    loading="lazy"
+                    src="assets/rabbithood/reference.jpg"
+                    width="1200"
+                    height="1800"
+                    alt="兔帽男角色原始参考图"
+                  />
+                  <figcaption>兔帽男的角色参考原图</figcaption>
                 </figure>
               </div>
             </article>
@@ -335,15 +341,13 @@ npm run dev</code></pre>
                   </p>
                 </div>
                 <figure>
-                  <canvas
-                    class="diagram"
-                    data-figure="partition"
-                    width="720"
-                    height="640"
-                    role="img"
-                    aria-label="语义分区示意"
-                    >语义分区示意</canvas
-                  >
+                  <img
+                    loading="lazy"
+                    src="assets/rabbithood/partition.png"
+                    width="1200"
+                    height="1800"
+                    alt="兔帽男原图上的部件分区颜色"
+                  />
                   <figcaption>彩色分区标记可见像素归属</figcaption>
                 </figure>
               </div>
@@ -376,16 +380,14 @@ npm run dev</code></pre>
                   </p>
                 </div>
                 <figure>
-                  <canvas
-                    class="diagram"
-                    data-figure="compare"
-                    width="720"
-                    height="640"
-                    role="img"
-                    aria-label="独立部件与组装对照"
-                    >独立部件与组装对照</canvas
-                  >
-                  <figcaption>独立部件与组装姿势示意</figcaption>
+                  <img
+                    loading="lazy"
+                    src="assets/rabbithood/comparison.jpg"
+                    width="1200"
+                    height="980"
+                    alt="左侧的兔帽男参考原图与右侧的 Setup 组装"
+                  />
+                  <figcaption>参考原图和 Setup 组装对照</figcaption>
                 </figure>
               </div>
               <div class="stage-notes">
@@ -425,15 +427,13 @@ npm run dev</code></pre>
                   </p>
                 </div>
                 <figure>
-                  <canvas
-                    class="diagram"
-                    data-figure="mesh"
-                    width="720"
-                    height="640"
-                    role="img"
-                    aria-label="图元网格示意"
-                    >图元网格示意</canvas
-                  >
+                  <img
+                    loading="lazy"
+                    src="assets/rabbithood/topology.png"
+                    width="600"
+                    height="900"
+                    alt="兔帽男各部件的轮廓与三角网格"
+                  />
                   <figcaption>轮廓与三角拓扑示意</figcaption>
                 </figure>
               </div>
@@ -463,15 +463,13 @@ npm run dev</code></pre>
                   </p>
                 </div>
                 <figure>
-                  <canvas
-                    class="diagram"
-                    data-figure="rig"
-                    width="720"
-                    height="640"
-                    role="img"
-                    aria-label="骨骼与关节示意"
-                    >骨骼与关节示意</canvas
-                  >
+                  <img
+                    loading="lazy"
+                    src="assets/rabbithood/rig.png"
+                    width="600"
+                    height="900"
+                    alt="兔帽男角色的骨骼连线与关节"
+                  />
                   <figcaption>骨架层级示意</figcaption>
                 </figure>
               </div>
@@ -503,16 +501,14 @@ npm run dev</code></pre>
                   </p>
                 </div>
                 <figure>
-                  <canvas
-                    class="diagram"
-                    data-figure="pose"
-                    width="720"
-                    height="640"
-                    role="img"
-                    aria-label="弯臂试摆示意"
-                    >弯臂试摆示意</canvas
-                  >
-                  <figcaption>弯臂试摆示意</figcaption>
+                  <img
+                    loading="lazy"
+                    src="assets/rabbithood/arm-check.png"
+                    width="600"
+                    height="900"
+                    alt="兔帽男的抬臂试摆姿势"
+                  />
+                  <figcaption>抬臂试摆，检查蒙皮形变</figcaption>
                 </figure>
               </div>
             </article>
@@ -542,16 +538,14 @@ npm run dev</code></pre>
                   <a href="#animation">查看文字与视频两种生成路径</a>
                 </div>
                 <figure>
-                  <canvas
-                    class="diagram"
-                    data-figure="pose"
-                    width="720"
-                    height="640"
-                    role="img"
-                    aria-label="骨骼动画姿势示意"
-                    >骨骼动画姿势示意</canvas
-                  >
-                  <figcaption>动作姿势示意</figcaption>
+                  <img
+                    loading="lazy"
+                    src="assets/rabbithood/idle-still.png"
+                    width="600"
+                    height="900"
+                    alt="兔帽男 Idle 样例的静态姿势"
+                  />
+                  <figcaption>历史项目的 Idle 离线预览</figcaption>
                 </figure>
               </div>
             </article>
@@ -579,15 +573,13 @@ npm run dev</code></pre>
               </div>
               <div class="wb-cell wb-canvas">
                 <b>角色画布</b
-                ><canvas
-                  class="diagram"
-                  data-figure="setup"
-                  width="720"
-                  height="640"
-                  role="img"
-                  aria-label="画布中的组装示意"
-                  >画布中的组装示意</canvas
-                ><small>选择 · 变换 · 原图叠加</small>
+                ><img
+                  loading="lazy"
+                  src="assets/rabbithood/setup.png"
+                  width="1200"
+                  height="1800"
+                  alt="已组装的兔帽男角色"
+                /><small>选择 · 变换 · 原图叠加</small>
               </div>
               <div class="wb-cell">
                 <b>属性与操作</b><small>选择版本及执行通道</small
@@ -708,40 +700,34 @@ npm run dev</code></pre>
           <figure class="frame-preview">
             <div class="frame-sequence">
               <div>
-                <canvas
-                  class="diagram"
-                  data-figure="frame-a"
-                  width="220"
-                  height="240"
-                  role="img"
-                  aria-label="采样帧 1 姿势示意"
-                  >采样帧 1</canvas
-                ><span>0.0 s</span>
+                <img
+                  loading="lazy"
+                  src="assets/rabbithood/frame-00.jpg"
+                  width="320"
+                  height="426"
+                  alt="兔帽男跑步参考视频 0.0 秒的画面"
+                /><span>0.0 s</span>
               </div>
               <div>
-                <canvas
-                  class="diagram"
-                  data-figure="frame-b"
-                  width="220"
-                  height="240"
-                  role="img"
-                  aria-label="采样帧 2 姿势示意"
-                  >采样帧 2</canvas
-                ><span>0.1 s</span>
+                <img
+                  loading="lazy"
+                  src="assets/rabbithood/frame-01.jpg"
+                  width="320"
+                  height="426"
+                  alt="兔帽男跑步参考视频 0.1 秒的画面"
+                /><span>0.1 s</span>
               </div>
               <div>
-                <canvas
-                  class="diagram"
-                  data-figure="frame-c"
-                  width="220"
-                  height="240"
-                  role="img"
-                  aria-label="采样帧 3 姿势示意"
-                  >采样帧 3</canvas
-                ><span>0.2 s</span>
+                <img
+                  loading="lazy"
+                  src="assets/rabbithood/frame-02.jpg"
+                  width="320"
+                  height="426"
+                  alt="兔帽男跑步参考视频 0.2 秒的画面"
+                /><span>0.2 s</span>
               </div>
             </div>
-            <figcaption>连续三个抽样点的姿势示意。</figcaption>
+            <figcaption>兔帽男跑步参考视频的前三个抽样点。</figcaption>
           </figure>
           <div>
             <h3>参考骨架与角色联动复核</h3>
@@ -1013,7 +999,7 @@ npm run dev</code></pre>
 
           <article class="case-panel">
             <div class="case-copy">
-              <h3>从独立图层到可试摆的角色</h3>
+              <h3>从原图到可试摆的兔帽男</h3>
               <ol class="case-history">
                 <li>
                   <b>确认 Setup</b
@@ -1031,16 +1017,16 @@ npm run dev</code></pre>
               <a href="#stage-skin">查看蒙皮验收</a>
             </div>
             <figure class="case-image">
-              <canvas
-                class="diagram"
-                data-figure="compare"
-                width="720"
-                height="640"
-                role="img"
-                aria-label="独立部件与组装姿势对照"
-                >组装对照</canvas
-              >
-              <figcaption>左侧为分件，右侧为组装姿势。</figcaption>
+              <img
+                loading="lazy"
+                src="assets/rabbithood/comparison.jpg"
+                width="1200"
+                height="980"
+                alt="左侧的兔帽男参考原图与右侧的 Setup 组装"
+              />
+              <figcaption>
+                左侧为参考原图，右侧为按原图坐标组装的 Setup。
+              </figcaption>
             </figure>
           </article>
         </div>

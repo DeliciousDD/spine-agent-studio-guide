@@ -1,3 +1,47 @@
+const sampleCaptions = {
+  reference: "兔帽男的角色参考原图，用来核对姿势、比例和遮挡。",
+  partition: "来自兔帽男分区工程，颜色标记各部件的像素归属。",
+  redraw: "左为参考原图，右为 Setup 组装，可对照位置、比例和接缝。",
+  mesh: "Aligned v3 的实际网格拓扑，线条显示轮廓和三角连线。",
+  rig: "Aligned v3 的骨骼连线与关节点。",
+  skin: "历史工程的抬臂试摆，用来检查肩部和袖管的蒙皮形变。",
+  animation: "历史工程的 Idle 样例，30 fps、4 秒循环，由项目数据离线渲染。",
+};
+
+const sampleImage = document.getElementById("sample-image");
+const sampleLabel = document.getElementById("sample-label");
+const sampleCaption = document.getElementById("sample-caption");
+const sampleControls = document.querySelector(".sample-controls");
+const sampleButtons = [...sampleControls.querySelectorAll("button")];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function showSample(button) {
+  const stage = button.dataset.sample;
+  const stageImage = document.querySelector(`#stage-${stage} figure img`);
+  const animation = button.dataset.animatedSrc;
+  const showAnimation = animation && !reducedMotion.matches;
+  sampleImage.src = showAnimation ? animation : stageImage.src;
+  sampleImage.alt = showAnimation ? "兔帽男的 Idle 循环预览" : stageImage.alt;
+  sampleLabel.textContent = button.textContent.trim();
+  sampleCaption.textContent =
+    sampleCaptions[stage] +
+    (animation && !showAnimation ? "当前显示静态帧。" : "");
+  for (const option of sampleButtons) {
+    option.setAttribute("aria-pressed", String(option === button));
+  }
+}
+
+sampleControls.hidden = false;
+for (const button of sampleButtons) {
+  button.addEventListener("click", () => showSample(button));
+}
+reducedMotion.addEventListener("change", () => {
+  const selectedAnimation = sampleControls.querySelector(
+    "[data-animated-src][aria-pressed='true']",
+  );
+  if (selectedAnimation) showSample(selectedAnimation);
+});
+
 const routeControls = document.querySelector(".split-buttons");
 const routeButtons = [...routeControls.querySelectorAll("button")];
 const partitionNode = document.getElementById("partition-node");
